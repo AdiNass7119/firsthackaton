@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Duality Problem Statement</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #fafafa;
+            color: #222;
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+        }
+
+        .intro-visuals {
+            position: relative;
+            height: 260px;
+            background: linear-gradient(90deg, #ff1744 0%, #222 100%);
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .intro-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+        }
+
+        .intro-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.13;
+            animation: floatCircle 6s infinite alternate;
+        }
+
+        .circle1 {
+            width: 80px;
+            height: 80px;
+            background: #ff1744;
+            left: 10%;
+            top: 30px;
+            animation-delay: 0s;
+        }
+
+        .circle2 {
+            width: 120px;
+            height: 120px;
+            background: #222;
+            left: 70%;
+            top: 60px;
+            animation-delay: 1s;
+        }
+
+        .circle3 {
+            width: 60px;
+            height: 60px;
+            background: #ff1744;
+            left: 40%;
+            top: 120px;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatCircle {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(30px);
+            }
+        }
+
+        .intro-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%);
+            color: #fff;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 24px #222, 0 0 8px #ff1744;
+            animation: fadeInDown 1.2s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .intro-subtitle {
+            position: absolute;
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 400;
+            text-shadow: 0 2px 12px #222;
+            animation: fadeInUp 1.4s;
+            text-align: center;
+            width: 100%;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -120px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -60%);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        nav {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        nav a {
+            color: #ff1744;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px #eee;
+            padding: 32px 24px;
+        }
+
+        h2,
+        .section-title {
+            color: #ff1744;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 32px 0;
+        }
+
+        .team-members {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .member {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            width: 220px;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .member:hover {
+            box-shadow: 0 0 24px #ff1744;
+            transform: translateY(-6px) scale(1.04);
+        }
+
+        .member h3 {
+            margin: 12px 0 8px 0;
+            color: #222;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .member p {
+            color: #ff1744;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .timeline {
+            margin: 32px 0;
+            padding-left: 0;
+        }
+
+        .event {
+            margin-bottom: 24px;
+            padding-left: 0;
+        }
+
+        .event-title {
+            font-weight: 700;
+            color: #ff1744;
+            font-size: 1.1rem;
+        }
+
+        .event-desc {
+            margin: 4px 0 0 0;
+            color: #444;
+        }
+
+        .features-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+        }
+
+        .feature-card {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 24px;
+            width: 260px;
+            text-align: left;
+            color: #222;
+            margin-bottom: 24px;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 0 24px #ff1744;
+            transform: translateY(-6px) scale(1.04);
+        }
+
+        .feature-card h4 {
+            color: #ff1744;
+            margin-bottom: 8px;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .faq-item {
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin-bottom: 16px;
+            padding: 18px;
+        }
+
+        .faq-item h4 {
+            margin: 0 0 8px 0;
+            color: #ff1744;
+        }
+
+        .stats-grid {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            padding: 32px 24px;
+            text-align: center;
+            color: #222;
+            width: 180px;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 0 24px #ff1744;
+            transform: translateY(-6px) scale(1.04);
+        }
+
+        .stat-card h3 {
+            font-size: 2.2rem;
+            color: #ff1744;
+            margin: 0;
+        }
+
+        .stat-card p {
+            margin: 8px 0 0 0;
+            color: #444;
+        }
+
+        .roadmap-list {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .roadmap-item {
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin-bottom: 16px;
+            padding: 18px;
+        }
+
+        .roadmap-item h4 {
+            margin: 0 0 8px 0;
+            color: #ff1744;
+        }
+
+        .testimonial-card {
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            padding: 24px;
+            margin-bottom: 24px;
+            color: #222;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 0 24px #ff1744;
+            transform: translateY(-6px) scale(1.04);
+        }
+
+        .testimonial-card .author {
+            margin-top: 12px;
+            color: #ff1744;
+            font-weight: bold;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            color: #ff1744;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 400px;
+            margin: auto;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 24px;
+            border: 1px solid #eee;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            background: #fff;
+            color: #222;
+        }
+
+        input:focus,
+        textarea:focus {
+            border: 1.5px solid #ff1744;
+            outline: none;
+        }
+
+        button {
+            background: #ff1744;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        button:hover {
+            background: #222;
+            color: #ff1744;
+        }
+
+        footer {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 24px 0 12px 0;
+            margin-top: 48px;
+            font-size: 1rem;
+            border-top: 4px solid #ff1744;
+        }
+
+        .social-links a {
+            color: #ff1744;
+            margin: 0 12px;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #222;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 16px 4px;
+            }
+
+            .team-members,
+            .features-list,
+            .stats-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .intro-title {
+                font-size: 2rem;
+            }
+        }
+
+        .intro-circles .circle {
+            animation: floatCircle 6s infinite alternate, scaleCircle 3s infinite alternate;
+        }
+
+        @keyframes scaleCircle {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .intro-wave path {
+            animation: waveMove 4s infinite linear;
+        }
+
+        @keyframes waveMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(40px);
+            }
+        }
+
+        .intro-title,
+        .intro-subtitle {
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .intro-title {
+            animation: fadeInDown 1.2s forwards;
+        }
+
+        .intro-subtitle {
+            animation: fadeInUp 1.4s forwards;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="intro-visuals">
+        <svg class="intro-wave" viewBox="0 0 1200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,60 Q300,120 600,60 T1200,60 V120 H0 Z" fill="#fff" opacity="0.08" />
+        </svg>
+        <div class="intro-circles">
+            <div class="circle circle1"></div>
+            <div class="circle circle2"></div>
+            <div class="circle circle3"></div>
+        </div>
+        <div class="intro-title">Duality Problem Statement</div>
+        <div class="intro-subtitle">Innovative Solutions for Modern Challenges</div>
+    </div>
+    <nav>
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#stats">Stats</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#faq">FAQ</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="container">
+        <h2 id="problem">Problem Statement</h2>
+        <p>
+            The duality problem explores the relationship between two seemingly opposite concepts, aiming to find a
+            harmonious solution that leverages the strengths of both sides. This challenge requires innovative thinking,
+            technical expertise, and a collaborative approach.
+        </p>
+        <hr>
+        <h2 id="solution">Solution</h2>
+        <p>
+            Our approach integrates advanced algorithms, user-centric design, and scalable architecture to address the
+            duality problem. By combining data-driven insights with creative problem-solving, we deliver a robust and
+            adaptable solution.
+        </p>
+        <hr>
+        <h2 class="section-title" id="timeline">Timeline</h2>
+        <div class="timeline">
+            <div class="event">
+                <div class="event-title">Ideation</div>
+                <div class="event-desc">Brainstorming and defining the duality challenge.</div>
+            </div>
+            <div class="event">
+                <div class="event-title">Research</div>
+                <div class="event-desc">Exploring existing solutions and technologies.</div>
+            </div>
+            <div class="event">
+                <div class="event-title">Development</div>
+                <div class="event-desc">Building and testing the proposed solution.</div>
+            </div>
+            <div class="event">
+                <div class="event-title">Deployment</div>
+                <div class="event-desc">Launching the solution for real-world use.</div>
+            </div>
+        </div>
+        <hr>
+        <h2 class="section-title" id="about">About Duality</h2>
+        <p>
+            Duality is a concept that exists in many fields, from mathematics and physics to philosophy and technology.
+            It represents the coexistence of two opposing forces or ideas, and the challenge is to find balance and
+            synergy between them. Our project aims to harness the power of duality to create innovative solutions that
+            are both robust and flexible.
+        </p>
+        <p>
+            In today's fast-paced world, embracing duality allows us to adapt to changing environments, solve complex
+            problems, and foster creativity. Whether it's balancing speed and accuracy, security and usability, or
+            tradition and innovation, duality is at the heart of progress.
+        </p>
+        <hr>
+        <h2 class="section-title" id="features">Key Features</h2>
+        <div class="features-list">
+            <div class="feature-card">
+                <h4>Adaptive Algorithms</h4>
+                <p>Our solution uses adaptive algorithms that dynamically adjust to changing conditions, ensuring
+                    optimal performance and reliability.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Intuitive Interface</h4>
+                <p>A user-friendly interface makes it easy for users to interact with the system, reducing learning
+                    curves and increasing productivity.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Scalable Architecture</h4>
+                <p>Designed for scalability, our architecture can handle growth and evolving requirements without
+                    compromising stability.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Security First</h4>
+                <p>Security is built into every layer, protecting data and ensuring privacy for all users.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Real-Time Analytics</h4>
+                <p>Gain insights with real-time analytics, empowering decision-making and continuous improvement.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Customizable Modules</h4>
+                <p>Flexible modules allow customization to meet specific needs and integrate with existing workflows.
+                </p>
+            </div>
+        </div>
+        <hr>
+        <h2 class="section-title" id="stats">Project Stats</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>99.9%</h3>
+                <p>Uptime</p>
+            </div>
+            <div class="stat-card">
+                <h3>500K+</h3>
+                <p>Data Points Processed</p>
+            </div>
+            <div class="stat-card">
+                <h3>24/7</h3>
+                <p>Support</p>
+            </div>
+            <div class="stat-card">
+                <h3>100+</h3>
+                <p>Integrations</p>
+            </div>
+        </div>
+        <hr>
+        <h2 class="section-title" id="roadmap">Roadmap</h2>
+        <div class="roadmap-list">
+            <div class="roadmap-item">
+                <h4>Q1: Concept & Research</h4>
+                <p>Define the problem, research existing solutions, and gather requirements.</p>
+            </div>
+            <div class="roadmap-item">
+                <h4>Q2: Prototype Development</h4>
+                <p>Build a working prototype, test core features, and collect feedback.</p>
+            </div>
+            <div class="roadmap-item">
+                <h4>Q3: Full Implementation</h4>
+                <p>Develop the complete solution, integrate modules, and ensure scalability.</p>
+            </div>
+            <div class="roadmap-item">
+                <h4>Q4: Launch & Support</h4>
+                <p>Deploy the solution, provide support, and plan for future enhancements.</p>
+            </div>
+        </div>
+        <hr>
+        <h2 class="section-title" id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h4>What is the Duality Problem?</h4>
+                <p>The duality problem refers to the challenge of balancing two opposing concepts to achieve optimal
+                    results.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How does your solution address duality?</h4>
+                <p>We use adaptive algorithms and modular design to harmonize conflicting requirements and deliver
+                    balanced outcomes.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Is the solution customizable?</h4>
+                <p>Yes, our system is highly customizable to fit various use cases and industries.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What technologies are used?</h4>
+                <p>We leverage modern web technologies, cloud infrastructure, and advanced analytics.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How can I get involved?</h4>
+                <p>Contact us using the form below or join our community for updates and collaboration opportunities.
+                </p>
+            </div>
+        </div>
+        <hr>
+        <h2 class="section-title" id="testimonials">Testimonials</h2>
+        <div class="testimonial-card">
+            <p>"The Duality project has transformed the way we approach complex problems. Its adaptability and
+                user-friendly design are unmatched."</p>
+            <div class="author">— Aditya Sharma</div>
+        </div>
+        <div class="testimonial-card">
+            <p>"I love how the solution balances speed and accuracy. It's a game-changer for our workflow!"</p>
+            <div class="author">— Vardhan</div>
+        </div>
+        <hr>
+        <h2 class="section-title" id="team">Meet the Team</h2>
+        <div class="team-members">
+            <div class="member">
+                <h3>Aditya Sharma</h3>
+                <p>Lead Developer</p>
+            </div>
+            <div class="member">
+                <h3>Vardhan</h3>
+                <p>Co-Developer</p>
+            </div>
+        </div>
+        <hr>
+        <h2 class="contact-title" id="contact">Contact Us</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+    <footer>
+        <div class="social-links">
+            <a href="#" title="Twitter">&#x1F426;</a>
+            <a href="#" title="LinkedIn">&#x1F465;</a>
+            <a href="#" title="GitHub">&#x1F5C3;</a>
+        </div>
+        <p>&copy; 2025 Duality Team. All rights reserved.</p>
+    </footer>
+    <script>
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for contacting us!');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>
